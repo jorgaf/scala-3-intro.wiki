@@ -1,3 +1,5 @@
+# Scala 3, una breve iniciación
+
 Este documento es un resumen sobre la sintaxis y algunas características del lenguaje de programación Scala en su versión 3 (concretamente 3.3.0), de ninguna forma pretende convertirse en una guía para aprender a programar, es más, este documento está dirigido para lectores con conocimientos de programación en lenguajes orientados a objetos o estructurados, tales como: C, C++, Java, Python, etc..
 
 Mi propósito es académico y busca dar una primera y breve visión de ese lenguaje de programación, haciendo énfasis en algunos conceptos esenciales que le permitan iniciar en la programación utilizando Scala.
@@ -176,7 +178,6 @@ for i in range(limite): //[1]
 
 Los tres programas generan la siguiente salida:
 
-
 0
 
 1
@@ -206,7 +207,7 @@ Entre las versiones Scala y Python puede encontrar varias similitudes, pero, lo 
 
 Tomando como referencia el código anterior, dirija su atención a una de las variables *primero*, *segundo* o *fibo*, ahora observe la variable *limite* ¿encontró alguna diferencia?
 
-Estoy seguro que si, las primeras en ser mencionadas utilizan la palabra reservada *var*, mientras que la última utiliza *val*. Se podría decir que las primeras son las variables que conoce desde que escribió su primer programa, mientras que *limite* es una variable que una vez asignado su valor inicial, este no puede cambiar, es decir su valor es inmutable, esa característica, se utiliza mucho dentro del paradigma de programación funcional, para evitar los efectos colaterales. Es por ello que prefiero el nombre de **valores** antes que el de variables.
+Estoy seguro que si, las primeras, utilizan la palabra reservada *var*, mientras que la última utiliza *val*. Se podría decir que las primeras son las variables que conoce desde que escribió su primer programa, mientras que *limite* es una variable que una vez asignado su valor inicial, este no puede cambiar, es decir su valor es inmutable, esa característica, se utiliza mucho dentro del paradigma de programación funcional, para evitar los efectos colaterales. Es por ello que prefiero el nombre de **valores** antes que el de variables.
 
 Resumiendo:
 
@@ -256,18 +257,225 @@ Cuando ejecuta la segunda sentencia, repl le mostrará algo así:
 var edad: Int = 10
 ```
 
-Fíjese como ahora aparece Int, es decir el tipo de dato que el compilador llegó a inferir en base al valor inicial. Se puede afirmar que la variable *edad* es de tipo Int
+Fíjese como ahora aparece Int, es decir el tipo de dato que el compilador llegó a inferir en base al valor inicial. Se puede afirmar que la variable *edad* es de tipo *Int*
 
-La tercera sentencia, produce una salida similar a la anterior, muestra Int como tipo de dato del valor *age*.
+La tercera sentencia, produce una salida similar a la anterior, muestra *Int* como tipo de dato del valor *age*.
+
+Los ejemplos correctos, muestran el trabajo de la inferencia de datos, se declaran variables y valores sin tipo de dato, pero el compilador identifica el tipo de dato, para ello usa el valor inicial de cada uno. Una vez inferido el tipo de dato se asigna a la variable o el valor.
+
+En algunos casos, especificar explícitamente los tipos puede hacer que nuestro código sea más fácil de entender y menos propenso a errores.
+
+A continuación estudiará los diferentes tipos datos que posee Scala, iniciará con los tipos de datos numéricos.
 
 
 ## Tipos de datos numéricos
+
+Scala ofrece una rica variedad de tipos de datos, que incluyen números enteros, flotantes, booleanos, caracteres y cadenas de texto. Cada uno de estos tipos tiene su propio conjunto de operaciones y métodos, lo que permite manipular datos de manera efectiva y eficiente.
+
+Los tipos de datos ayudan a garantizar la seguridad del tipo, esto significa que el compilador puede verificar que las operaciones que se realizan sean válidas para el tipo de dato que está utilizando.
+
+Entre los tipos de datos numéricos, existen dos grandes categorías: los números enteros y los números reales o flotantes.
+
+Los números enteros se pueden representar así:
+
+|Tipo de dato|Bits|Rango        |Ejemplo|
+|------------|---:|------------:|-----------|
+|Byte        |8   |-128 - 127    |<code>val u: Byte = 10<code>|
+|Short       |16  |-32768 - 32767|<code>val t: Short = 500<code>|
+|**Int**     |32  |-2147483648 - 2147483647|<code>val p: Int = 1000<code>|
+|Long        |64  |-9223372036854775808 - 9223372036854775807|<code>val l: Long = 10000000000L <code>|
+
+Mientras que los reales se pueden resumir así:
+
+|Tipo de dato|Bits|Ejemplo      |
+|------------|---:|------------:|
+|Float       |32  |<code>val u: Float = 1.23F<code>  |
+|**Double**  |64  |<code>val t: Double = 3.14159<code>|
+
+Para consultar la precisión de los tipos de datos, es necesario remitirse al estándar [IEEE754](https://es.wikipedia.org/wiki/IEEE_754).
+
+Para ambos conjuntos, enteros y reales, se ha resaltado en negrita los tipos que se usan frecuentemente.
+
+No olvide que para los dos grupos se utilizan los mismos operadores aritméticos. 
+
+Pero, los tipos numéricos no son los únicos que existen dentro de Scala. En el próximo apartado revisará las cadenas de texto.
+
 ## Tipo de dato String
 
-# Estructuras de control
-## If/then/else
-## for loops
+Este tipo de dato se utiliza para representar una serie o cadena de caracteres. Al igual que Java, una variable o valor declarada como  **String** es un objeto de la clase String.
 
-## Estructuras de datos
+Al igual que con los datos numéricos, los valores declarados como *String* son inmutables.
+
+Cuando declare una variable o valor de tipo String tiene dos alternativas. Analice el siguiente código:
+
+```Scala
+val text = "Hola, bienvenido"
+val multiline = """
+     | Esto es un ejemplo de texto
+     | dividido en
+     | varias líneas
+     |  (Además, incluye "tabulación")
+     | """
+
+```
+
+Para el valor denominado **multiline**, las barras verticales son incluidas por REPL de Scala-cli (no fuero digitadas).
+
+Ambos valores son de tipo String, aunque la segunda se declara utilizando tres comillas dobles de apertura y tres de cierre.
+
+Además de la diferencia de sintaxis, hay que destacar que cuando se crea una valor o variable String multi-línea se puede evitar el uso de las secuencias de escape como \n para salto de línea, \t para tabulación hacia la derecha o \" para comillas dobles.
+
+El valor de la variable multiline quedaría así:
+```Shell
+val multiline: String = "
+Esto es un ejemplo de texto
+dividido en
+varias líneas
+	(Además, incluye "tabulación")
+"
+```
+
+Dentro de Scala el tipo de dato String posee otra característica denominada interpolación. La interpolación es una mecanismo que permite: a) convertir a una cadena de texto en una plantilla y b) sustituir ciertos elementos de esa plantilla con expresiones. Un ejemplo viene bien para comprender este concepto.
+
+```Scala
+val city = "Loja"
+val population = 170280
+println(s"La ciudad de $city tiene una población de $population") //[1]
+```
+
+La salida que genera el código anterior:
+
+```Shell
+La ciudad de Loja tiene una población de 170280
+```
+
+Regresando al código anterior, en [1] encuentra una cadena de texto precedida por la letra s y que dentro de las comillas dobles encuentra el signo de $ que antecede a el nombre de un valor. Esta es la forma que permite señalar que la cadena de texto debe ser interpolada (reemplazar la combinación $<nombre_valor> por el valor que este posee).
+
+La interpolación no solamente se puede usar con el método println, sino que también con valores, así:
+
+```Scala
+val canton = "Quito"
+val poblacion = 2781641
+val template = s"En el 2020 $canton será el cantón más poblado del país con $poblacion personas."
+```
+
+Salida:
+```Shell
+val canton: String = Quito
+val poblacion: Int = 2781641
+val template: String = En el 2020 Quito será el cantón más poblado del país con 2781641 personas.
+```
+
+Así como se mencionó, es posible usar expresiones, un ejemplo:
+
+```Scala
+println(s"2 + 2 = ${2 + 2}")
+val output = s"2 + 2 = ${2 + 2}"
+println(output)
+```
+Salida:
+
+```Shell
+2 + 2 = 4
+2 + 2 = 4
+```
+
+Existen otros interpoladores, pero que quedan fuera de esta breve introducción. Es momento de avanzar y estudiar las estructuras de control.
+
+# Estructuras de control
+
+Al igual que otros lenguajes de programación, Scala tiene un grupo de estructuras que permiten controlar el flujo de ejecución secuencial de un programa, pero con una diferencia, esas estructuras de control devuelven un valor.
+
+Inicie la revisión de las estructuras de control con las estructuras de selección.
+
+## If/then/else
+
+Tradicionalmente, ha empleado las estructura de control así:
+
+```Scala
+val edad = 18
+if edad >= 18 then
+   println("Mayor de edad")
+else
+   println("Menor de edad")
+```
+
+Pero, en Scala puede usar cualquier estructura de control para asignar valores ya que son expresiones.
+
+```Scala
+val edad = 18
+val resultado = if edad >= 18 then "Mayor de edad" else "Menor de edad"
+println(resultado)
+```
+El valor *resultado* obtendrá su valor dependiendo del valor *edad*, es decir, se usa el if then else para asignar un valor.
+
+Una variante de esta estructura de control sería if/then/else if. Analice el siguiente ejemplo:
+
+```Scala
+val edad = 9
+if edad < 10 then
+   println("Niña(o)")
+else if edad >= 10 && edad < 18 then
+   println("Adolescente")
+else if edad >= 18 && edad < 65 then
+   println("Adulto")
+else
+   println("Adulto mayor")
+```
+
+Como pudo observar se trata de una concatenación de *if then* + *else*. Si compara esta concatenación, le resultará similar a una *switch*, aunque se pueden utilizar otras operadores relacionales y no sólo la igualdad. Además, el último *else* se similar al caso por defecto (*default*) del *switch*.
+
+## Ciclo for
+
+Este ciclo repetitivo se puede usar para iterar una estructura de datos o como se dice en Scala, una colección de elementos (este tema se hablará más adelante).
+
+```Scala
+val notas = List(10, 8, 6, 7, 9) //[1]
+for i <- notas do
+   println(i)
+```
+
+La salida:
+
+10
+
+8
+
+6
+
+7
+
+9
+
+[1] Se declara una colección de elementos, denominada lista.
+
+Ese ciclo *for* se puede comprar con el *foreach* que poseen otros lenguajes de programación, como por ejemplo Java; sin embargo, existen marcadas diferencias en sus sintaxis.
+
+En Scala este ciclo repetitivo tiene varias opciones, como por ejemplo:
+
+- Múltiples generadores y
+- Guards
+
+Un ejemplo:
+
+```Scala
+for
+   i <- 1 to 3
+   j <- 2 to 6
+   if  i == j
+do
+   println(i)
+```
+
+Salida:
+
+2
+
+3
+
+Le sugiero que use ChatGPT para aprender sobre generadores y Guards, aunque estos últimos agregan una condición que deben cumplir *i* y *j* para poder ser impresos en pantalla.
+
+
+# Estructuras de datos
 ## Tuples
 ## Listas
