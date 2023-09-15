@@ -465,7 +465,7 @@ Ese ciclo *for* se puede comprar con el *foreach* que poseen otros lenguajes de 
 En Scala este ciclo repetitivo tiene varias opciones, como por ejemplo:
 
 - Múltiples generadores y
-- Guards
+- *Guards*
 
 Un ejemplo:
 
@@ -484,9 +484,16 @@ Salida:
 
 3
 
-Le sugiero que use ChatGPT para aprender sobre generadores y Guards, aunque estos últimos agregan una condición que deben cumplir *i* y *j* para poder ser impresos en pantalla.
+Le sugiero que use ChatGPT para aprender sobre multiples generadores y *Guards*, aunque este último agrega una condición que se debe cumplir para para llegar a la setencia <code>println</code>.
 
-¿Y cómo podemos usar un ciclo for como una expresión?
+¿Y cómo podemos usar un ciclo for como una expresión? La respuesta a esta pregunta, se puede ver en el siguiente código:
+
+```Scala
+val provincias = List("Loja", "El Oro", "Zamora")
+val provMayusculas = for name <- provincias yield name.toUpperCase
+```
+
+En este caso se usa *yield* para señalar el valor a devolver, que para el ejemplo sería el nombre de cada provincia en mayúsculas. El resultado que genera la última expresión es una nueva lista.
 
 # Estructuras de datos
 ## Tuples
