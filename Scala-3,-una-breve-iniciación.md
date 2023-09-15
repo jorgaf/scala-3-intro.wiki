@@ -60,7 +60,7 @@ Para salir del listado debe presionar la letra q.
 El comando a ejecutar sería:
 
 ```shell
-sdk install scala 11.0.20-tem
+sdk install java 11.0.20-tem
 ```
 
 Como puede ver se utiliza el identificador para realizar la instalación de la versión seleccionada.
@@ -114,7 +114,7 @@ Instalar
 sdk install scalacli
 ```
 
-Esta vez se omitió el identificador, así SDKMAN instalar la última versión disponible.
+Esta vez se omitió el identificador (Columna Identifier), así SDKMAN instalará la última versión disponible.
 
 Una sugerencia final, puede usar un entorno de desarrollo integrado o IDE por sus siglas en Inglés, que soporte Scala. Uno de estos IDEs es [IntelliJ](https://www.jetbrains.com/es-es/idea/) que a través de un plugin da soporte para la programación en Scala. Descargue la versión Community Edition. El proceso de instalación de esta herramienta es visual y debe seguir los pasos que el instalador le señale.
 
@@ -427,7 +427,18 @@ Como pudo observar se trata de una concatenación de *if then* + *else*. Si comp
 
 ## Ciclo for
 
-Este ciclo repetitivo se puede usar para iterar una estructura de datos o como se dice en Scala, una colección de elementos (este tema se hablará más adelante).
+En el programa se se presentó al inicio, se utilizó un ciclo *for* se podría decir de la forma tradicional, aquí el código:
+
+```Scala
+...
+for i <- 1 to limite do
+   ...
+```
+
+En realidad, el *for* anterior no tiene mucho de tradicional, ya que <code>1 to limite</code> en realidad genera una colección de valores denominada rango (Range).
+
+
+Otra forma de usar este ciclo repetitivo es usarlo para iterar una estructura de datos o como se dice en Scala, una colección de elementos (este tema se hablará más adelante).
 
 ```Scala
 val notas = List(10, 8, 6, 7, 9) //[1]
@@ -475,6 +486,7 @@ Salida:
 
 Le sugiero que use ChatGPT para aprender sobre generadores y Guards, aunque estos últimos agregan una condición que deben cumplir *i* y *j* para poder ser impresos en pantalla.
 
+¿Y cómo podemos usar un ciclo for como una expresión?
 
 # Estructuras de datos
 ## Tuples
