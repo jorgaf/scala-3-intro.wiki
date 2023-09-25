@@ -482,7 +482,7 @@ Salida:
 
 3
 
-Le sugiero que use ChatGPT para aprender sobre multiples generadores y *Guards*, aunque este último agrega una condición que se debe cumplir para para llegar a la setencia <code>println</code>.
+Le sugiero que use ChatGPT para aprender sobre multiples generadores y *Guards*, aunque este último agrega una condición que se debe cumplir, por ejemplo: para  llegar a la sentencia <code>println</code> en el código anterior.
 
 ¿Y cómo podemos usar un ciclo for como una expresión? La respuesta a esta pregunta, se puede ver en el siguiente código:
 
@@ -491,8 +491,132 @@ val provincias = List("Loja", "El Oro", "Zamora")
 val provMayusculas = for name <- provincias yield name.toUpperCase
 ```
 
-En este caso se usa *yield* para señalar el valor a devolver, que para el ejemplo sería el nombre de cada provincia en mayúsculas. El resultado que genera la última expresión es una nueva lista.
+En este caso se usa la palabra reservada *yield* para señalar el valor a devolver. Para el ejemplo sería el nombre de cada provincia en mayúsculas. El resultado que genera la última expresión es una nueva lista.
 
 # Estructuras de datos
-## Tuples
+
+Cuando revisó el tema del ciclo *for*, usted usó ciertas estructuras de datos o como se dice en la documentación de Scala colecciones de datos, concretamente se usaron listas y rangos.
+
+Las listas (*List*) y los rangos (*Range*) ambos son un subtipo de secuencias, la primera una secuencia lineal, mientras que la segunda un secuencia indexada.
+
+Por ahora se concentrará en las listas.
+
 ## Listas
+
+Una lista es una clase inmutable que representa una colección ordenada de elementos de un mismo tipo de dato; además, se trata de una lista enlazada.
+
+A continuación se muestran algunos ejemplos de declaración de listas
+
+```Scala
+val edades = List(10, 20, 30)
+val notas = List(8.9, 5.3, 7.1, 8.9)
+val nombres = List("Paltas", "Catamayo", "Pindal", "Espíndola" )
+```
+
+Las listas anteriores también se pueden declarar indicando explícitamente sus tipos de datos
+
+```Scala
+val edades:List[Int] = List(10, 20, 30)
+val notas: List[Double] = List(8.9, 5.3, 7.1, 8.9)
+val nombres: List[String] = List("Paltas", "Catamayo", "Pindal", "Espíndola" )
+```
+
+Para acceder a sus elementos se debe usar un índice que señala la posición del elemento que se quiere obtener, así por ejemplo:
+
+```Scala
+nombres(0)
+edades(2)
+```
+
+No olvide que en Scala, al igual que en otros lenguajes el índice o posición inicia en 0.
+
+Por temas de desempeño se recomienda utilizar una lista, con un grupo pequeño de elementos, cuando necesite trabajar con muchos elementos se recomienda usar la clase *Vector*.
+
+A continuación se presentan algunos ejemplos del trabajo que se puede realizar con las listas:
+
+```Scala
+val edades = List(10, 20, 30)
+val edades2 = edades :+ 40 //[1]
+val edades3 = edades :++ List(40, 50, 60) //[2]
+```
+
+Recuerde que una lista es inmutable, es decir que no puede cambiar su valor, razón por la cual las sentencias [1] y [2] crean una nueva lista. En el caso de [1], en esa nueva lista tiene los valores 10, 20, 30 y 40; mientras que, en [2] la nueva lista tendrá los valores 10, 20, 30, 40, 50 y 60.
+
+En resumen:
+
+- :+ se usa cuando se trata de agregar un elemento.
+- :++ se usa para agregar varios elementos, una lista.
+
+Ambos métodos agregan los valores al final de la lista, pero como se trata de una lista enlazada se puede agregar antes, para ello debe usar el operador ::, así:
+
+```Scala
+val edades = List(10, 20, 30)
+val edades2 =  40 :: edades //[1]
+val edades3 = List(40, 50, 60) ::: edades //[2]
+```
+
+La lógica es la misma que en el ejemplo anterior, agregar un nuevo elemento o un grupo de elementos. Note la diferencia para un elemento se usa *::*, para varios *:::*.
+
+Antes de terminar una pregunta ¿qué resultado se obtiene al ejecutar <code>List(40, 50, 60) :: edades</code>?
+
+Una respuesta corta: una nueva estructura de datos que puede contener números enteros y otra lista. Esto se puede observar al revisar el tipo de dato que se genera al ejecutar la expresión anterior:
+
+```Scala
+val res0: List[Int | List[Int]] = List(List(40, 50, 60), 10, 20, 30)
+```
+
+Para comprender mejor el resultado anterior, se sugiere buscar información *Union Types*.
+
+Hasta aquí esta primera presentación de las listas en donde se presentó algunas de las características y funciones de esta estructura de datos. Considere que aún no aprende a trabajar con listas y programación funcional.
+
+## Tuples
+
+Las tuplas son otra estructura de datos que permite representar un grupo *reducido* de datos **heterogéneos**.
+
+Un ejemplo: suponga que necesita representar, como una única estructura de datos a los nombres de un estudiante y su edad. Aquí se podría usar una tupla de 2 elementos así:
+
+```Scala
+val data: Tuple2[String, Int] = ("Jorge", 46)
+```
+
+Note como se crea la tupla, y la forma en la que se especifica los tipos de datos que contendrá. La tupla se denomina data y tiene dos valores, representados como una misma estructura, que tiene los valores Jorge y 46.
+
+Para acceder a los valores puede hacerlo así:
+
+```Scala
+println(data(0))
+println(data(1))
+```
+
+Se usa la posición del valor que se necesita consultar. Otra forma de acceso es la siguiente:
+
+```Scala
+println(data._1)
+println(data._2)
+```
+
+Se utilizan métodos identificados por *_1* y *_2*.
+
+Es posible que ahora mismo esté cuestionando la utilidad de esta estructura de datos. Pero, si se ubica en el mundo de la orientación a objetos, para hacer lo mismo, tendría que hacer:
+
+1. Crear una clase
+2. Crear dos atributos
+3. Agregar un constructor
+4. Agregar los métodos de acceso (get y set)
+5. Usar el constructor para crear un objeto
+6. Usar los métodos get para obtener los valores.
+
+¿Ahora le queda más claro la utilidad de las tuplas?
+
+En versiones anteriores a la 3, en Scala, únicamente podía crear tuplas de 22 elementos (Tuple22). Aunque esa restricción fue [eliminada](https://docs.scala-lang.org/scala3/reference/dropped-features/limit22.html) y se ha creado una clase denominada [TupleXXL](https://scala-lang.org/api/3.x/scala/runtime/TupleXXL.html).
+
+También es posible combinar ambas estructuras de datos y trabajar por ejemplo con una lista de tuplas o con una tupla con un elemento que sea una lista. Aquí los ejemplos:
+
+```Scala
+val students : List[(String, Int, Double)] = List(("Gaudí", 4, 1.77), ("Picaso", 10, 1.90), ("Dalí", 11, 1.82), ("Botero", 8, 2.0))
+val freq: (String, List[String]) = ("Scala", List("http://...", "https://..."))
+```
+
+De esta forma ha cubierto los conceptos mínimos fundamentales de Scala en su versión 3. Queda de lado muchos otros elementos y conceptos, pero, que ahora mismo no son esenciales.
+
+Espero que este material sea de su utilidad.
