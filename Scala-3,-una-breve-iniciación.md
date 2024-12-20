@@ -617,6 +617,177 @@ val students : List[(String, Int, Double)] = List(("Gaudí", 4, 1.77), ("Picaso"
 val freq: (String, List[String]) = ("Scala", List("http://...", "https://..."))
 ```
 
+
+## **1. Introducción a `Map` en Scala 3**
+Un `Map` es una **colección inmutable** que almacena pares clave-valor. Es similar a un diccionario en otros lenguajes como Python o JavaScript.
+
+En Scala, el tipo más común es **`scala.collection.immutable.Map`**, que es inmutable por defecto.
+
+**Ejemplo básico**:
+```scala
+val myMap = Map("Alice" -> 30, "Bob" -> 25, "Charlie" -> 40)
+println(myMap) // Map(Alice -> 30, Bob -> 25, Charlie -> 40)
+```
+
+---
+
+## **2. Creación de Map**
+Hay varias formas de crear un `Map` en Scala:
+
+### a) **Uso de pares clave-valor con `->`**
+```scala
+val ages = Map("Alice" -> 30, "Bob" -> 25)
+```
+
+### b) **Uso de tuplas**
+```scala
+val ages = Map(("Alice", 30), ("Bob", 25))
+```
+
+---
+
+## **3. Acceso a valores en un Map**
+Puedes acceder a un valor usando la **clave**. Si la clave no existe, obtendrás una excepción `NoSuchElementException`.
+
+### a) **Acceso con `()`**
+```scala
+val ages = Map("Alice" -> 30, "Bob" -> 25)
+println(ages("Alice")) // 30
+```
+
+### b) **Método `get` (devuelve una `Option`)**
+El método `get` devuelve un `Some(valor)` si la clave existe o `None` si no existe. Es más seguro que usar `()`.
+
+```scala
+val ages = Map("Alice" -> 30, "Bob" -> 25)
+println(ages.get("Alice")) // Some(30)
+println(ages.get("Tom"))   // None
+```
+
+### c) **Uso de `getOrElse`**
+Si quieres un valor predeterminado cuando la clave no existe, usa `getOrElse`.
+
+```scala
+println(ages.getOrElse("Tom", 0)) // 0
+```
+
+---
+
+## **4. Iterar sobre un Map**
+Puedes recorrer un `Map` usando un bucle `for` o métodos funcionales como `foreach` y `map`.
+
+### a) **Iterar con un `for`**
+```scala
+val ages = Map("Alice" -> 30, "Bob" -> 25)
+
+for ((name, age) <- ages) {
+  println(s"$name tiene $age años")
+}
+```
+
+### b) **Usar `foreach`**
+```scala
+ages.foreach { case (name, age) => println(s"$name tiene $age años") }
+```
+
+---
+
+## **5. Operaciones comunes en Map**
+
+### a) **Agregar elementos**
+Puedes agregar elementos usando el operador `+` o `updated`.
+
+```scala
+val ages = Map("Alice" -> 30)
+val newAges = ages + ("Bob" -> 25) // Agrega un elemento
+println(newAges) // Map(Alice -> 30, Bob -> 25)
+```
+
+### b) **Eliminar elementos**
+Usa el operador `-` para eliminar un elemento.
+
+```scala
+val ages = Map("Alice" -> 30, "Bob" -> 25)
+val updatedAges = ages - "Bob"
+println(updatedAges) // Map(Alice -> 30)
+```
+
+### c) **Filtrar elementos**
+Usa el método `filter` para quedarte con las claves o valores que cumplan una condición.
+
+```scala
+val ages = Map("Alice" -> 30, "Bob" -> 25, "Charlie" -> 40)
+val filteredAges = ages.filter { case (_, age) => age > 30 }
+println(filteredAges) // Map(Charlie -> 40)
+```
+
+### d) **Transformar elementos**
+Usa `map` para aplicar una función a cada par clave-valor.
+
+```scala
+val ages = Map("Alice" -> 30, "Bob" -> 25)
+val updatedAges = ages.map { case (name, age) => (name, age + 1) }
+println(updatedAges) // Map(Alice -> 31, Bob -> 26)
+```
+
+---
+
+## **6. Map mutable vs inmutable**
+Por defecto, `Map` en Scala es **inmutable**. Si necesitas mutabilidad, puedes usar `scala.collection.mutable.Map`.
+
+### Ejemplo de `mutable.Map`
+```scala
+import scala.collection.mutable
+
+val mutableMap = mutable.Map("Alice" -> 30, "Bob" -> 25)
+mutableMap("Alice") = 35 // Actualiza el valor
+mutableMap += ("Charlie" -> 40) // Agrega un elemento
+println(mutableMap) // Map(Alice -> 35, Bob -> 25, Charlie -> 40)
+```
+
+---
+
+## **7. Operaciones adicionales**
+
+- **`keys`**: Devuelve todas las claves del `Map`.
+- **`values`**: Devuelve todos los valores del `Map`.
+- **`isEmpty`** y `nonEmpty`: Comprueba si un `Map` está vacío.
+
+```scala
+val ages = Map("Alice" -> 30, "Bob" -> 25)
+
+println(ages.keys)   // Set(Alice, Bob)
+println(ages.values) // Iterable(30, 25)
+println(ages.nonEmpty) // true
+```
+
+---
+
+## **Resumen: Principales Métodos de Map**
+| Método         | Descripción                           |
+|----------------|---------------------------------------|
+| `get(key)`     | Devuelve `Some(valor)` o `None`.      |
+| `getOrElse`    | Devuelve un valor predeterminado.     |
+| `+`            | Agrega un elemento.                  |
+| `-`            | Elimina un elemento.                 |
+| `filter`       | Filtra elementos según una condición.|
+| `map`          | Transforma claves y valores.         |
+| `keys`         | Devuelve las claves del Map.         |
+| `values`       | Devuelve los valores del Map.        |
+
+---
+
+### **Ejercicio Práctico**
+Dado el siguiente `Map` de productos y precios:
+
+```scala
+val products = Map("Manzana" -> 2.5, "Banana" -> 1.0, "Naranja" -> 3.0)
+```
+
+1. Encuentra el precio de la "Manzana".
+2. Agrega un nuevo producto, "Pera" con precio 2.0.
+3. Incrementa todos los precios en un 10%.
+4. Filtra los productos que cuestan más de 2.5.
 De esta forma ha cubierto los conceptos mínimos fundamentales de Scala en su versión 3. Queda de lado muchos otros elementos y conceptos, pero, que ahora mismo no son esenciales.
 
 Espero que este material sea de su utilidad.
