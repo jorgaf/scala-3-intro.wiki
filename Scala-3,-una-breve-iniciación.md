@@ -618,7 +618,7 @@ val freq: (String, List[String]) = ("Scala", List("http://...", "https://..."))
 ```
 
 
-## **1. Introducción a `Map` en Scala 3**
+## Introducción a `Map` en Scala 3
 Un `Map` es una **colección inmutable** que almacena pares clave-valor. Es similar a un diccionario en otros lenguajes como Python o JavaScript.
 
 En Scala, el tipo más común es **`scala.collection.immutable.Map`**, que es inmutable por defecto.
@@ -629,9 +629,8 @@ val myMap = Map("Alice" -> 30, "Bob" -> 25, "Charlie" -> 40)
 println(myMap) // Map(Alice -> 30, Bob -> 25, Charlie -> 40)
 ```
 
----
 
-## **2. Creación de Map**
+### Creación de Map
 Hay varias formas de crear un `Map` en Scala:
 
 ### a) **Uso de pares clave-valor con `->`**
