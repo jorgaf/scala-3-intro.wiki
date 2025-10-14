@@ -26,15 +26,15 @@ Es momento de avanzar y empezar a preparar el entorno de desarrollo para Scala.
 
 Para instalar Scala existen diferentes [opciones](https://www.scala-lang.org/download/), muchas de ellas se basan en otras herramientas, tales como: [Coursier](https://get-coursier.io), [SDKMAN](https://sdkman.io) o [Homebrew](https://brew.sh/index_es), pero también existe la posibilidad de una instalación [directa](https://github.com/scala/scala3/releases/latest).
 
-Uno de los requisitos para su instalación es la máquina virtual de Java, se recomienda que para Scala 3 se instale JDK 11, si bien es el entorno de desarrollo (Java Development Kit), este incluye la JVM.
+Uno de los requisitos para su instalación es la máquina virtual de Java, una tabla con la compatibilidad entre versiones la puede encontrar [aquí](https://docs.scala-lang.org/overviews/jdk-compatibility/overview.html).
 
-Un tema a considerar antes de la instalación es el Sistema Operativo que utiliza. La regla del pulgar sería la siguiente: *En sistemas operativos Windows, la mejor alternativa es la instalación directa, mientras que para sistemas operativos basados en *nix (Unix o Linux) puede seleccionar alguna de las herramientas anteriormente mencionadas*.
+Un tema a considerar antes de la instalación es el **Sistema Operativo** que utiliza. La regla del pulgar sería la siguiente: *En sistemas operativos Windows, la mejor alternativa es la instalación directa, mientras que para sistemas operativos basados en *nix (Unix o Linux) puede seleccionar alguna de las herramientas anteriormente mencionadas*.
 
 A continuación se presenta las instrucciones a seguir para realizar la instalación del entorno de desarrollo para Scala utilizando la herramienta SDKMAN, para un sistema operativo basado en Unix.
 
 Una vez instalado SDKMAN, abrir un terminal y ejecutar los siguientes comandos:
 
-Para la instalación de JDK 11, es necesario listar las versiones disponibles a través del siguiente comando:
+Para la instalación de JDK, es necesario listar las versiones disponibles a través del siguiente comando:
 
 ```shell
 sdk list java
@@ -42,12 +42,12 @@ sdk list java
 
 Según la arquitectura de su computador se listarán varias opciones. Supondré que se encuentra en un equipo con arquitectura x64, es decir una arquitectura de 64 bits.
 
-Luego de listar las opciones busque la fila que inicia por Temurin, ahora ubique la fila con la versión 11.0.20, finalmente, copie el texto que se encuentra en la última columna, en mi caso es *11.0.20-tem*. Algo así como se muestra en la siguiente tabla, que fue adaptada únicamente con fines didácticos:
+Luego de listar las opciones busque la fila que inicia por Temurin, ahora ubique la fila con la versión 25, finalmente, copie el texto que se encuentra en la última columna, en mi caso es *25-tem*. Algo así como se muestra en la siguiente tabla, que fue adaptada únicamente con fines didácticos:
 
 
 |Vendor |Use   |Version |Dist|Status   |Identifier |
 |-------|------|--------|----|---------|-----------|
-|Temurin|>>>   |20.0.2  |tem |installed|20.0.2-tem |
+|Temurin|>>>   |25      |tem |installed|25-tem     |
 |...    |...   |...     |... |...      |...        |
 |       |      |11.0.20 |tem |         |11.0.20-tem|
 |...    |...   |...     |... |...      |...        |
@@ -58,7 +58,7 @@ Para salir del listado debe presionar la letra q.
 El comando a ejecutar sería:
 
 ```shell
-sdk install java 11.0.20-tem
+sdk install java 25-tem
 ```
 
 Como puede ver se utiliza el identificador para realizar la instalación de la versión seleccionada.
@@ -76,22 +76,22 @@ El comando anterior generar más o menos lo siguiente salida:
 
 Available Scala Versions
 
-3.3.0
+3.7.3
 
-3.2.2
+3.7.2
 
-3.2.1
+3.7.1
 
-3.2.0
+3.7.0
 
 ...
 
-Seleccione la primera opción, al momento de escribir este documento 3.3.0. Para salir del listado presione q.
+Seleccione la primera opción, al momento de escribir este documento 3.7.3. Para salir del listado presione q.
 
 Instalar
 
 ```shell
-sdk install scala 3.3.0
+sdk install scala 3.7.3
 ```
 
 Una vez completado ambas instalaciones, usted ya cuenta con el entorno básico para empezar a crear programas Scala.
@@ -217,7 +217,7 @@ Resumiendo:
 
 Revise nuevamente la versión del programa en Scala y responda a la pregunta ¿cuáles son los tipos de datos de las variables y del valor?
 
-Como de seguro constató, los tipos de datos no fueron declarado, sin embargo, eso de ninguna manera significa que no tienen un tipo de dato, todo lo contrario, el tipo de dato fue inferido por el compilador de Scala.
+Como de seguro constató, los tipos de datos no fueron declarados, sin embargo, eso de ninguna manera significa que no tienen un tipo de dato, todo lo contrario, el tipo de dato fue inferido por el compilador de Scala.
 
 Para la inferencia de los tipos de datos, es necesario que cada valor y variable tenga un valor inicial, sin el mismo es imposible que el compilador llegue a inferir el tipo de dato.
 
