@@ -24,7 +24,7 @@ Es momento de avanzar y empezar a preparar el entorno de desarrollo para Scala.
  
 ## Instalación
 
-Para instalar Scala existen diferentes [opciones](https://www.scala-lang.org/download/3.3.0.html), muchas de ellas se basan en otras herramientas, tales como: [Coursier](https://get-coursier.io), [SDKMAN](https://sdkman.io) o [Homebrew](https://brew.sh/index_es), pero también existe la posibilidad de una instalación [directa](https://github.com/lampepfl/dotty/releases/tag/3.3.0).
+Para instalar Scala existen diferentes [opciones](https://www.scala-lang.org/download/), muchas de ellas se basan en otras herramientas, tales como: [Coursier](https://get-coursier.io), [SDKMAN](https://sdkman.io) o [Homebrew](https://brew.sh/index_es), pero también existe la posibilidad de una instalación [directa](https://github.com/scala/scala3/releases/latest).
 
 Uno de los requisitos para su instalación es la máquina virtual de Java, se recomienda que para Scala 3 se instale JDK 11, si bien es el entorno de desarrollo (Java Development Kit), este incluye la JVM.
 
